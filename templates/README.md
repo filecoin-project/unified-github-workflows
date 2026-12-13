@@ -60,7 +60,7 @@ The `github` context contains information about the target repository the file i
   },
   "repositories": [
     {
-      "target": "protocol/.github-test-target",
+      "target": "filecoin-project/unified-github-workflows",
       "extra_files": [".github/workflows/example2.yml"],
       "example": {
         "greeting": "Hello"
@@ -78,7 +78,7 @@ The `github` context contains information about the target repository the file i
 ```json
 {
   "config": {
-    "target": "protocol/.github-test-target",
+    "target": "filecoin-project/unified-github-workflows",
     "files": [".github/workflows/example1.yml"],
     "extra_files": [".github/workflows/example2.yml"],
     "example": {
