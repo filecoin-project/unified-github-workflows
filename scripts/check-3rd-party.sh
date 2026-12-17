@@ -10,9 +10,9 @@ for line in `sed -ne 's/[[:space:]-]*uses:[[:space:]]*//p' $1 | sed -e 's/\s*#.*
   # We trust:
   # - .: local workflows
   # "actions": workflows authored by GitHub
-  # "protocol": workflows published in the protocol org
   # "ipfs": workflows published in the ipfs org
-  if [[ $author == "." || $author == "actions" || $author == "protocol" || $author == "ipfs" || $author == "ipdxco" || $author == "galargh" ]]; then continue; fi
+  # "filecoin-project": workflows published in the filecoin-project org
+  if [[ $author == "." || $author == "actions" || $author == "ipfs" || $author == "filecoin-project" ]]; then continue; fi
   version=`echo $line | awk -F@ '{print $2}' | awk '{print $1}'`
   if ! [[ "$version" =~ ^[a-f0-9]{40}$ ]]; then
     status=1

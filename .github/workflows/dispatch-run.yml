@@ -14,7 +14,7 @@ on:
         default: '{}'
       filter:
         type: string
-        description: 'Filter to apply to the list of repositories (e.g. .language == "Go" and .owner.login == "ipdxco")'
+        description: 'Filter to apply to the list of repositories (e.g. .language == "Go" and .owner.login == "filecoin-project")'
         required: false
         default: 'true'
       dry-run:
