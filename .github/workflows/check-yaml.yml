@@ -14,7 +14,7 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - uses: ./.github/actions/render-templates
-      - uses: ipdxco/validate-yaml-schema@v1
+      - uses: filecoin-project/validate-yaml-schema@e8b39d40b1c2b130f72e0e1c6d4ada2931068369
         with:
           yamlSchemasJson: |
             {
