@@ -102,10 +102,10 @@ jobs:
           cache: false
       - name: Read the Unified GitHub Workflows configuration
         id: config
-        uses: ipdxco/unified-github-workflows/.github/actions/read-config@main
+        uses: filecoin-project/unified-github-workflows/.github/actions/read-config@main
       - name: Read the go.mod file
         id: go-mod
-        uses: ipdxco/unified-github-workflows/.github/actions/read-go-mod@main
+        uses: filecoin-project/unified-github-workflows/.github/actions/read-go-mod@main
       - name: Determine the Go version to use based on the go.mod file
         id: go
         env:
