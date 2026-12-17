@@ -6,6 +6,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Unreleased
 
+## [1.0.47] - 2026-12-17
+### Changed
+- migrate unified workflow references, templates, documentation links, and the dispatch filter example to `filecoin-project`
+- use commit-pinned `filecoin-project` actions for workflow run context, YAML validation, multiple Go modules, and stale issue and pull request management
+- trust `filecoin-project` in third-party action checks and remove exemptions for `ipdxco`, `galargh`, and `protocol`
+- update workflow template examples
+
+### Fixed
+- run the release checker template on `pull_request` and skip fork pull requests that lack write permissions
+
 ## [1.0.46] - 2026-12-07
 ### Changed
 - replace the `galargh/action-gh-release` fork with upstream `softprops/action-gh-release` v3.0.5 in the release workflows
