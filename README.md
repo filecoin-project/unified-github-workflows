@@ -13,7 +13,7 @@ With Unified CI at your side, Protocol Labs can effortlessly oversee GitHub Acti
 
 Unified CI is currently available for both Go and JavaScript (JS), providing a wide array of automated services for each:
 
-- **Go**: Unified CI's Go support includes testing with the current and previous versions of Go, and performing tests on Windows, macOS, and Linux. It ensures comprehensive testing, including on 32-bit infrastructure, and for race conditions. Besides testing, it also handles linting and formatting for Go code, providing a well-rounded CI solution. Moreover, the release process is also automated via GitHub Releases.
+- **Go** workflows test on Windows, macOS, and Linux. By default, `go-test` runs against the Go version declared in `go.mod` (`this`) and the latest stable Go release (`stable`). The workflows also support 32-bit tests, race detection, linting, formatting checks, and automated GitHub releases.
 
 - **JavaScript**: For JavaScript, Unified CI ensures testing across various platforms: Windows, Linux, and macOS. It also conducts tests in multiple environments, including Node, Chrome, Firefox, Webkit, WebWorkers, and Electron. Similar to Go, it also automates the release process, ensuring a streamlined workflow.
 
@@ -22,6 +22,10 @@ We understand the growing needs of different programming languages in the develo
 ## Fine-tuning Your Unified CI Experience
 
 Most repositories won't need any customization, and the workflows defined here will just work fine.
+
+### Go test versions
+
+Set the `go-versions` input to a JSON array to override the default `["this", "stable"]`. For example, `go-versions: '["this", "next"]'` tests the module's Go version and the following minor release. You can also use `prev` for the preceding minor release or specify a version such as `"1.26.x"`.
 
 ### Configuration Variables
 
