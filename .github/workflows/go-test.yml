@@ -9,7 +9,7 @@ on:
       go-versions:
         required: false
         type: string
-        default: '["this", "next"]'
+        default: '["this", "stable"]'
       go-cache:
         required: false
         type: boolean
@@ -106,11 +106,12 @@ jobs:
       - name: Read the go.mod file
         id: go-mod
         uses: filecoin-project/unified-github-workflows/.github/actions/read-go-mod@main
-      - name: Determine the Go version to use based on the go.mod file
+      - name: Resolve the Go version for this matrix entry
         id: go
         env:
           MATRIX_GO: ${{ matrix.go }}
           GO_MOD_VERSION: ${{ fromJSON(steps.go-mod.outputs.json).Go }}
+          STABLE_GO_VERSION: ${{ steps.stable.outputs.go-version }}
         run: |
           if [[ "$MATRIX_GO" == "this" ]]; then
             MAJOR=$(echo "$GO_MOD_VERSION" | cut -d. -f1)
@@ -121,6 +122,8 @@ jobs:
             else
               echo "version=$MAJOR.$MINOR.$PATCH" >> $GITHUB_OUTPUT
             fi
+          elif [[ "$MATRIX_GO" == "stable" ]]; then
+            echo "version=$STABLE_GO_VERSION" >> "$GITHUB_OUTPUT"
           elif [[ "$MATRIX_GO" == "next" ]]; then
             MAJOR=$(echo "$GO_MOD_VERSION" | cut -d. -f1)
             MINOR=$(echo "$GO_MOD_VERSION" | cut -d. -f2)
@@ -144,9 +147,9 @@ jobs:
           echo "GOTESTFLAGS=-v $GOTESTFLAGS" >> $GITHUB_ENV
           echo "GO386FLAGS=-v $GO386FLAGS" >> $GITHUB_ENV
           echo "GORACEFLAGS=-v $GORACEFLAGS" >> $GITHUB_ENV
-      - name: Set up the Go version read from the go.mod file
+      - name: Set up the selected Go version
         uses: actions/setup-go@v6
-        if: steps.go.outputs.version != steps.stable.outputs.go-version || inputs.go-cache != 'false'
+        if: steps.go.outputs.version != steps.stable.outputs.go-version || inputs.go-cache
         with:
           go-version: ${{ steps.go.outputs.version }}
           cache: ${{ inputs.go-cache }}
