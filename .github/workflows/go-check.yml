@@ -117,8 +117,10 @@ jobs:
           #     "1.14": "c8caa92bad8c27ae734c6725b8a04932d54a147b",
           #     "1.13": "5b7de96f09104e2be384aa93a7c821eb5e77378b"
           #   }
+          # Staticcheck 2026.2.2 supports the export data format introduced in Go 1.27.2.
           STATICCHECK_VERSIONS: |
             {
+              "1.27": "54455593555daf6bfcf3c480faaada7de3145357",
               "1.26": "ff63afafc529279f454e02f1d060210bd4263951",
               "1.25": "b8ec13ce4d00445d75da053c47498e6f9ec5d7d6",
               "1.24": "5af2e5fc3b08ba46027eb48ebddeba34dc0bd02c",
@@ -143,8 +145,9 @@ jobs:
       - name: Install golangci-lint
         if: hashFiles('.golangci.yml', '.golangci.toml', '.golangci.json', '.golangci.yaml') != ''
         env:
-          GOLANGCI_LINT_VERSIONS: | # v2.10.1, v2.4.0, v2.1.6, v2.1.6, v1.63.4, v1.59.1, v1.55.2, v1.53.3, v1.47.3, v1.44.2, v1.44.2, v1.42.1, v1.39.0, v1.37.1
+          GOLANGCI_LINT_VERSIONS: | # v2.16.0, v2.10.1, v2.4.0, v2.1.6, v2.1.6, v1.63.4, v1.59.1, v1.55.2, v1.53.3, v1.47.3, v1.44.2, v1.44.2, v1.42.1, v1.39.0, v1.37.1
             {
+              "1.27": "4142a21e995c290ebc506d2009f7d12be660f01d",
               "1.26": "5d1e709b7be35cb2025444e19de266b056b7b7ee",
               "1.25": "43d03392d7dc3746fa776dbddd66dfcccff70651",
               "1.24": "eabc2638a66daf5bb6c6fb052a32fa3ef7b6600d",
