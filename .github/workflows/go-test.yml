@@ -9,7 +9,7 @@ on:
       go-versions:
         required: false
         type: string
-        default: '["this", "next"]'
+        default: '["this", "stable"]'
       go-cache:
         required: false
         type: boolean
